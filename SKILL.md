@@ -105,19 +105,26 @@ Every time you are asked to make a change follow:
 * The test calls the code the way its user does and checks the result that user would see.
 * If the test would still pass when every function returned nothing, throw it out.
 
+## Companion tools (optional)
+
+* Crapper, Dryer, and Mutator are optional. Use one only if it is already installed and the user has approved running it in this project. Never install them yourself.
+* Each runs project code (tests, coverage). Treat that as running the test suite.
+* If a tool is unavailable or not approved, say so and continue with tests and review instead.
+
 ## Crapper
 
-* Use the crapper tool
+* Use the crapper tool, if available and approved.
 * Reduce each function under  CRAP 10 by splitting it, by testing it, or both.
 * Consider whether case statements are worth reducing.
 
 ## Dryer
 
-* Use the dryer tool to eliminate duplication that rank 0.8 or above.
+* Use the dryer tool, if available and approved, to eliminate duplication that rank 0.8 or above.
 
 ## Mutator
 
-* Use the mutator tool
+* Use the mutator tool, if available and approved.
+* Run it only in a disposable checkout or worktree with no uncommitted changes. Its crash recovery can restore old backups over newer source edits.
 * Cover the uncovered.
 * Kill the survivors.
 * Delete dead code.
@@ -142,11 +149,14 @@ Every time you are asked to make a change follow:
 
 ## Worktree Cleanup
 
-* Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk.
-* Uncommitted work waits for a decision.
+* Remove only worktrees you created in this session, or that the user names.
+* Confirm nothing still in use needs it, and that it has no uncommitted or unpushed work, before removing it.
+* Uncommitted or unpushed work waits for the user's decision.
+* Never delete branches as part of cleanup unless the user asks.
 
 ## Commit and Push
 
 * Commit often, in small ordered commits.
 * Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
+* Commit on a feature branch, not the default branch, unless the user says otherwise.
+* Do not push unless the user asks. Never push to the main line or force-push without explicit user approval.

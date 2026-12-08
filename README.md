@@ -15,6 +15,15 @@
 - [unclebob/mutator](https://github.com/unclebob/mutator) — Runs mutation testing to expose uncovered code and surviving mutants that tests fail to catch.
 - [unclebob/uml-viewer](https://github.com/unclebob/uml-viewer) — Visualizes components, coverage, CRAP, mutation scores, and dependency directions.
 
+## Fork Changes (safety-guardrails)
+
+This fork adds guardrails to `SKILL.md`:
+
+- Crapper, Dryer, and Mutator are optional. The agent uses them only if they are already installed and the user approved them, and never installs them.
+- Mutator runs only in a disposable checkout with no uncommitted changes.
+- Worktree cleanup is limited to worktrees the agent created or the user names, and skips unpushed or uncommitted work.
+- The agent commits on a feature branch and pushes only when the user asks. It never pushes to the main line or force-pushes without approval.
+
 ## Installation
 
 Copy `SKILL.md` into your agent's skills directory as `ub-mode/SKILL.md` (for example `~/.grok/skills/ub-mode/SKILL.md`, `~/.claude/skills/ub-mode/SKILL.md`, or `~/.cursor/skills/ub-mode/SKILL.md`), then invoke `/ub-mode`.
